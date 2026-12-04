@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+
+    <style>
+        body {
+            background-color: #f3efff;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #8069a6;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px;
+            border: 1px solid #dfcef7;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #dfcef7;
+            color: #594675;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #8069a6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Profile</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="first_name"
+                   value="{{ request.user.first_name }}"
+                   placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                   value="{{ request.user.email }}"
+                   placeholder="Email" required>
+
+            <br><br>
+
+            <button type="submit">Update Profile</button>
+        </form>
+
+        <br><br>
+
+        <a href="{% url 'profile' %}">Back to Profile</a>
+
+    </div>
+
+</body>
+</html>

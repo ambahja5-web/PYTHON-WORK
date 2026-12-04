@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Work</title>
+</head>
+<body>
+
+    <h1>Edit Work</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="title" value="{{ work.title }}" required>
+        <br><br>
+
+        <textarea name="description" required>{{ work.description }}</textarea>
+        <br><br>
+
+        <input type="date" name="date" value="{{ work.date|date:'Y-m-d' }}" required>
+        <br><br>
+
+        <input type="number" name="hours_worked"
+               value="{{ work.hours_worked }}"
+               min="0" step="0.5" required>
+        <br><br>
+
+        <select name="status" required>
+            <option value="Pending" {% if work.status == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if work.status == "In Progress" %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if work.status == "Completed" %}selected{% endif %}>Completed</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Update Work</button>
+    </form>
+
+    <br>
+    <a href="{% url 'view_work' %}">Back to My Work</a>
+
+</body>
+</html>

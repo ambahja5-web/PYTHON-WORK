@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            background-color: #f3efff;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 450px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #8069a6;
+        }
+
+        a {
+            display: block;
+            background-color: #dfcef7;
+            color: #594675;
+            text-decoration: none;
+            padding: 12px;
+            margin: 15px;
+            border-radius: 7px;
+        }
+
+        a:hover {
+            background-color: #d2bceF;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Dashboard</h1>
+
+    <h3>Welcome, {{ request.user.first_name }}!</h3>
+
+    <p>Manage your daily work easily.</p>
+
+    
+    <a href="{% url 'profile' %}">My Profile</a>
+
+    
+    <a href="{% url 'add_work' %}">Register Work</a>
+
+    
+    <a href="{% url 'view_work' %}">View Work</a>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+</body>
+</html>
